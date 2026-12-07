@@ -28,7 +28,7 @@ Not affiliated with or endorsed by Spotify.
 ## What it does
 
 - **Discovery playlist** (default name: `Rabbit Hole`): once a week, all of its songs are replaced with new ones, chosen from your taste and skipping artists you already know. No song is ever suggested twice.
-- **Liked playlist:** while listening, move songs you like into a private playlist (default name: `Fever Dream`).
+- **Liked playlist:** while listening, move songs you like into a private playlist (default name: `Songs to Keep`).
 - **Monthly sort:** on the 1st of each month, each liked song goes into the genre playlist it fits best (for example `Split - House`, `Split - Jazz`) and is removed from the liked playlist.
 
 ## How it works
@@ -142,7 +142,7 @@ In your repo, go to **Settings → Secrets and variables → Actions → New rep
 ```json
 {
   "discovery_playlist": "Rabbit Hole",
-  "liked_playlist": "Fever Dream",
+  "liked_playlist": "Songs to Keep",
   "target_prefix": "Split - "
 }
 ```
@@ -250,7 +250,7 @@ After the picker has pushed:
 ## Daily use
 
 - **Listen** to the discovery playlist during the week.
-- **Like a song?** Add it to your liked playlist (`Fever Dream`). Moving it there is enough.
+- **Like a song?** Add it to your liked playlist (`Songs to Keep`). Moving it there is enough.
 - **On the 1st**, liked songs are moved to your genre playlists. Songs that fit none stay put.
 - **Don't edit** `data/history.txt` by hand unless you want a song to be suggestable again. Deleting its line does that.
 
