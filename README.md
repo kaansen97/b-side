@@ -27,8 +27,8 @@ Not affiliated with or endorsed by Spotify.
 
 ## What it does
 
-- **Discovery playlist:** once a week, all of its songs are replaced with new ones, chosen from your taste and skipping artists you already know. No song is ever suggested twice.
-- **Liked playlist:** while listening, move songs you like into a private playlist (default name: `I liked them`).
+- **Discovery playlist** (default name: `Rabbit Hole`): once a week, all of its songs are replaced with new ones, chosen from your taste and skipping artists you already know. No song is ever suggested twice.
+- **Liked playlist:** while listening, move songs you like into a private playlist (default name: `Fever Dream`).
 - **Monthly sort:** on the 1st of each month, each liked song goes into the genre playlist it fits best (for example `Split - House`, `Split - Jazz`) and is removed from the liked playlist.
 
 ## How it works
@@ -141,8 +141,8 @@ In your repo, go to **Settings → Secrets and variables → Actions → New rep
 
 ```json
 {
-  "discovery_playlist": "Daily Discovery",
-  "liked_playlist": "I liked them",
+  "discovery_playlist": "Rabbit Hole",
+  "liked_playlist": "Fever Dream",
   "target_prefix": "Split - "
 }
 ```
@@ -241,7 +241,7 @@ Roosevelt - Fever
 After the picker has pushed:
 
 1. **Actions tab:** the newest **spotify** run is green.
-2. **Its log** has a line like `Daily Discovery now has 40 songs`. A `Not found on Spotify: …` line means that song was skipped. A few of those are normal.
+2. **Its log** has a line like `Rabbit Hole now has 40 songs`. A `Not found on Spotify: …` line means that song was skipped. A few of those are normal.
 3. **Commits:** a commit `Update Spotify data` by `spotify-bot` has added the songs to `data/history.txt`.
 4. **Spotify:** the discovery playlist shows the new songs. Pull to refresh in the app.
 
@@ -250,7 +250,7 @@ After the picker has pushed:
 ## Daily use
 
 - **Listen** to the discovery playlist during the week.
-- **Like a song?** Add it to your liked playlist (`I liked them`). Moving it there is enough.
+- **Like a song?** Add it to your liked playlist (`Fever Dream`). Moving it there is enough.
 - **On the 1st**, liked songs are moved to your genre playlists. Songs that fit none stay put.
 - **Don't edit** `data/history.txt` by hand unless you want a song to be suggestable again. Deleting its line does that.
 
