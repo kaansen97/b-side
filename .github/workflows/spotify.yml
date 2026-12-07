@@ -1,0 +1,76 @@
+name: spotify
+
+on:
+  push:
+    branches: [main]
+    paths: [data/picks.txt, data/distribution.json]
+  schedule:
+    - cron: '0 3 1 * *'  # 1st of the month: export 'I liked them' for Claude to sort
+  workflow_dispatch:
+    inputs:
+      commands:
+        description: 'Space-separated: daily taste export distribute'
+        default: taste export
+
+permissions:
+  contents: write
+
+concurrency:
+  group: spotify
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Pick commands
+        id: pick
+        run: |
+          case '${{ github.event_name }}' in
+            schedule) cmds='export' ;;
+            workflow_dispatch) cmds='${{ inputs.commands }}' ;;
+            push)
+              changed=$(git diff --name-only HEAD~1 HEAD)
+              cmds=''
+              grep -qx 'data/picks.txt' <<< "$changed" && cmds='daily taste'
+              grep -qx 'data/distribution.json' <<< "$changed" && cmds="$cmds distribute"
+              ;;
+          esac
+          echo "cmds=$cmds" >> "$GITHUB_OUTPUT"
+
+      - name: Run
+        env:
+          SPOTIFY_CLIENT_ID: ${{ secrets.SPOTIFY_CLIENT_ID }}
+          SPOTIFY_REFRESH_TOKEN: ${{ secrets.SPOTIFY_REFRESH_TOKEN }}
+          NEW_TOKEN_FILE: ${{ runner.temp }}/new_token
+        run: |
+          for c in ${{ steps.pick.outputs.cmds }}; do
+            python spotipower.py "$c"
+          done
+
+      - name: Save rotated Spotify token
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GH_PAT }}
+        run: |
+          f='${{ runner.temp }}/new_token'
+          if [ -s "$f" ]; then
+            echo "::add-mask::$(cat "$f")"
+            gh secret set SPOTIFY_REFRESH_TOKEN --repo '${{ github.repository }}' < "$f"
+          fi
+
+      - name: Commit data
+        if: always()
+        run: |
+          git config user.name 'spotify-bot'
+          git config user.email 'spotify-bot@users.noreply.github.com'
+          git add data
+          git diff --cached --quiet || { git commit -m 'Update Spotify data' && git push; }
