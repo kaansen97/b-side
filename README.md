@@ -1,4 +1,6 @@
-# spotipower
+# b-side
+
+*Named after the flip side of a record, where the hidden gems were.*
 
 Keeps a Spotify discovery playlist full of new songs each week, and sorts songs you liked into your genre playlists each month. It runs on GitHub Actions, so your computer can stay off.
 
@@ -35,7 +37,7 @@ The work is split between two parts:
 
 | Part | What it does | Where it runs |
 |---|---|---|
-| **This repo** (`spotipower.py` + GitHub Action) | Talks to Spotify: searches songs, replaces/adds/removes playlist songs, exports your taste and liked songs | GitHub Actions |
+| **This repo** (`bside.py` + GitHub Action) | Talks to Spotify: searches songs, replaces/adds/removes playlist songs, exports your taste and liked songs | GitHub Actions |
 | **A picker** | Chooses songs: writes `data/picks.txt` (weekly) and `data/distribution.json` (monthly), then pushes | Whatever you choose. This README uses Claude scheduled tasks. |
 
 ```
@@ -89,7 +91,7 @@ Use the template rather than a fork: a fork of a public repo can't be made priva
 
 1. Go to [developer.spotify.com/dashboard](https://developer.spotify.com/dashboard) and log in with the Spotify account that owns your playlists.
 2. Click **Create app** and fill in:
-   - **App name / description:** anything, for example `spotipower`
+   - **App name / description:** anything, for example `b-side`
    - **Redirect URI:** `http://127.0.0.1:8888/callback`. It has to match exactly: `127.0.0.1`, not `localhost`, and no trailing slash.
    - **Which API/SDKs:** tick **Web API**
 3. Accept the terms and click **Save**.
@@ -103,13 +105,13 @@ Clone or download your repo, open a terminal in its folder and run:
 
 ```bash
 # macOS / Linux
-SPOTIFY_CLIENT_ID=your_client_id python3 spotipower.py login
+SPOTIFY_CLIENT_ID=your_client_id python3 bside.py login
 ```
 
 ```powershell
 # Windows PowerShell
 $env:SPOTIFY_CLIENT_ID = 'your_client_id'
-python spotipower.py login
+python bside.py login
 ```
 
 A browser opens on Spotify's consent page. Click **Agree**, go back to the terminal, and copy the long token it printed. This token lets the Action act on your Spotify account, so keep it private: don't paste it into chats, issues or commits.
@@ -119,7 +121,7 @@ A browser opens on Spotify's consent page. Click **Agree**, go back to the termi
 Spotify replaces the refresh token every time it's used. The Action saves the new one back into your repo secrets, and it needs a token with that permission.
 
 1. On GitHub, go to **your avatar → Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token**.
-2. **Name:** anything, for example `spotipower-secrets`.
+2. **Name:** anything, for example `b-side-secrets`.
 3. **Expiration:** "No expiration" is reasonable here: the token can only overwrite secrets of one repo, and secret values can never be read back through the API. If you set an expiry date, put a reminder in your calendar.
 4. **Repository access:** *Only select repositories* → your copy.
 5. **Permissions → Repository permissions → Secrets:** *Read and write*.
@@ -179,7 +181,7 @@ If it failed, see [Troubleshooting](#troubleshooting).
 
 ### Claude scheduled tasks
 
-In Claude, connect GitHub, then create two **scheduled tasks** with the prompts below. Replace `OWNER/REPO` with your repo (for example `alice/my-spotipower`).
+In Claude, connect GitHub, then create two **scheduled tasks** with the prompts below. Replace `OWNER/REPO` with your repo (for example `alice/my-b-side`).
 
 **Weekly picks** (for example every Monday at 06:00). Change `40` to however many songs you want; 40 songs is about 2.5 hours:
 
@@ -294,7 +296,7 @@ After the picker has pushed:
 
 ## Commands
 
-Run as `python spotipower.py <command>`. Every command except `login` needs the `SPOTIFY_CLIENT_ID` and `SPOTIFY_REFRESH_TOKEN` environment variables.
+Run as `python bside.py <command>`. Every command except `login` needs the `SPOTIFY_CLIENT_ID` and `SPOTIFY_REFRESH_TOKEN` environment variables.
 
 | Command | What it does |
 |---|---|

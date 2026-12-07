@@ -53,7 +53,7 @@ jobs:
           NEW_TOKEN_FILE: ${{ runner.temp }}/new_token
         run: |
           for c in ${{ steps.pick.outputs.cmds }}; do
-            python spotipower.py "$c"
+            python bside.py "$c"
           done
 
       - name: Save rotated Spotify token

@@ -1,10 +1,10 @@
-"""spotipower: keeps a discovery playlist fresh and sorts liked songs into genre playlists. Standard library only.
+"""b-side: keeps a discovery playlist fresh and sorts liked songs into genre playlists. Standard library only.
 
-  python spotipower.py login        (on your computer, once) prints a refresh token for the GitHub secret
-  python spotipower.py daily        data/picks.txt -> replace the discovery playlist, append data/history.txt
-  python spotipower.py taste        writes data/taste.txt (top artists/tracks, recent plays)
-  python spotipower.py export       writes data/liked.json and data/targets.json for the monthly sort
-  python spotipower.py distribute   data/distribution.json -> add to genre playlists, remove from the liked playlist
+  python bside.py login        (on your computer, once) prints a refresh token for the GitHub secret
+  python bside.py daily        data/picks.txt -> replace the discovery playlist, append data/history.txt
+  python bside.py taste        writes data/taste.txt (top artists/tracks, recent plays)
+  python bside.py export       writes data/liked.json and data/targets.json for the monthly sort
+  python bside.py distribute   data/distribution.json -> add to genre playlists, remove from the liked playlist
 
 Playlist names are set in config.json.
 
@@ -41,7 +41,7 @@ DAILY_NAME: str = CONFIG['discovery_playlist']
 LIKED_NAME: str = CONFIG['liked_playlist']
 TARGET_PREFIX: str = CONFIG['target_prefix']
 
-log = logging.getLogger('spotipower')
+log = logging.getLogger('bside')
 TOKEN = ''
 
 
